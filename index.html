@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal - SENA OCR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar {
+            background-color: #094577;
+            color: white;
+            height: 100vh;
+            padding: 0;
+            position: fixed;
+            width: 20%;
+        }
+        .sidebar-header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e7e7eb;
+        }
+        .sidebar-header img {
+            max-width: 150px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+        .sidebar-menu {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-menu li {
+            border-bottom: 2px solid #e7e7eb;
+        }
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+            background-color: #2f2f30;
+            transition: background-color 0.3s;
+        }
+        .sidebar-menu a:hover {
+            background-color: #404042;
+        }
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            margin-left: 20%;
+            width: 75%;
+            background-color: #e7e7eb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .content-header {
+            margin-bottom: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .upload-area {
+            border: 2px dashed #094577;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            background-color: #e2e6ea;
+        }
+        .upload-icon {
+            font-size: 50px;
+            color: #094577;
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background-color: #094577;
+            border-color: #094577;
+        }
+        .btn-primary:hover {
+            background-color: #073a62;
+            border-color: #073a62;
+        }
+        .validation-section {
+            margin-top: 20px;
+        }
+        .validation-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-icon {
+            font-size: 30px;
+            color: #094577;
+            margin-bottom: 10px;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2f2f30;
+        }
+        .stat-title {
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html">
+                <img src="img/logo_2.png" alt="Logo">
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="aspirantes.html"><i class="fas fa-users"></i> Aspirantes</a></li>
+            <li><a href="programas.html"><i class="fas fa-graduation-cap"></i> Programas de Formación</a></li>
+            <li><a href="validacion.html"><i class="fas fa-id-card"></i> Validación OCR</a></li>
+            <li><a href="estadisticas.html"><i class="fas fa-chart-bar"></i> Estadísticas</a></li>
+            <li><a href="usuarios.html"><i class="fas fa-user-cog"></i> Usuarios</a></li>
+            <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">1,245</div>
+                    <div class="stat-title">Total Aspirantes</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-number">875</div>
+                    <div class="stat-title">Aspirantes Aceptados</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-number">370</div>
+                    <div class="stat-title">Aspirantes Pendientes</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-title">Programas Activos</div>
+                </div>
+            </div>
+        </div>
+        <div class="content-header">
+            <h2>Procesamiento de Documentos</h2>
+            <p>Suba los documentos para extraer información mediante OCR</p>
+        </div>
+        
+        
+        
+        <!-- Upload Section -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Subir Documentos</h5>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h5>Arrastre y suelte los documentos aquí</h5>
+                    <p>o</p>
+                    <button class="btn btn-primary">Seleccionar Archivos</button>
+                    <input type="file" id="fileInput" style="display:none;" multiple>
+                    <p class="mt-2 text-muted">Formatos aceptados: PDF, JPG, PNG, TIFF, ZIP</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Processing and Validation Section -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="card-title">Procesamiento y Validación</h5>
+                    <button class="btn btn-outline-secondary">
+                        <i class="fas fa-history"></i> Historial de Cambios
+                    </button>
+                </div>
+                
+                <div class="row">
+                    <!-- OCR Extraction -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2">
+                                    <i class="fas fa-file-alt validation-icon text-primary"></i>
+                                    Extracción OCR
+                                </h6>
+                                <p class="card-text">Extracción automática de información de documentos de identidad.</p>
+                                <button class="btn btn-sm btn-primary">Iniciar Extracción</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Validation -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2">
+                                    <i class="fas fa-check-circle validation-icon text-success"></i>
+                                    Validación de Datos
+                                </h6>
+                                <p class="card-text">Compare los datos extraídos con la imagen original.</p>
+                                <button class="btn btn-sm btn-primary">Validar Información</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Storage -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2">
+                                    <i class="fas fa-database validation-icon text-info"></i>
+                                    Almacenamiento
+                                </h6>
+                                <p class="card-text">Guardar información procesada en la base de datos.</p>
+                                <button class="btn btn-sm btn-primary">Guardar Datos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Validation Section -->
+                <div class="validation-section">
+                    <h6>Validación de Procesamiento</h6>
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-sync-alt me-2 text-primary"></i>
+                                    Comparar datos extraídos con la imagen original
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-double me-2 text-success"></i>
+                                    Confirmar validez de la información procesada
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-clipboard me-2 text-warning"></i>
+                                    Registrar observaciones sobre los datos extraídos
+                                </li>
+                            </ul>
+                            <div class="mt-3">
+                                <button class="btn btn-primary">Confirmar Procesamiento</button>
+                                <button class="btn btn-outline-secondary ms-2">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Script para manejar la carga de archivos
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('bg-light');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('bg-light');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('bg-light');
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    // Aquí se podría agregar código para mostrar los archivos seleccionados
+                }
+            });
+            
+            fileInput.addEventListener('change', function() {
+                // Aquí se podría agregar código para mostrar los archivos seleccionados
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión - SENA OCR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .login-container {
+            height: 100vh;
+            max-width: 100%;
+        }
+        .logo-section {
+            background-color: #e9eaec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100vh;
+        }
+        .form-section {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            background-color: white;
+            overflow-y: auto;
+            padding: 2rem 0;
+            min-height: 100vh;
+            margin-left: 50%;
+            width: 50%;
+        }
+        .login-form {
+            width: 80%;
+            max-width: 400px;
+        }
+        .login-title {
+            color: #094577;
+            margin-bottom: 2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .btn-login {
+            background-color: #094577;
+            border: none;
+            padding: 10px;
+            font-weight: bold;
+        }
+        .btn-login:hover {
+            background-color: #094577;
+        }
+        .placeholder-logo {
+            width: 80%;
+            max-width: 400px;
+            height: auto;
+        }
+        .nav-tabs .nav-link {
+            color: #6c757d;
+        }
+        .nav-tabs .nav-link.active {
+            color: #094577;
+            font-weight: bold;
+        }
+        .tab-content {
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row m-0">
+            <!-- Sección del logo (lado izquierdo) -->
+            <div class="logo-section">
+                <img src="img/image_logo.png" class="placeholder-logo" alt="Logo del Sistema">
+            </div>
+            
+            <!-- Sección del formulario (lado derecho) -->
+            <div class="form-section">
+                <div class="login-form">
+                    <h2 class="login-title">SenaOCR</h2>
+                    <p class="text-center mb-4">Sistema de Gestión de Candidatos</p>
+                    
+                    <!-- Tabs de navegación -->
+                    <ul class="nav nav-tabs nav-fill mb-3" id="authTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">Iniciar Sesión</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab">Registrarse</button>
+                        </li>
+                    </ul>
+                    
+                    <!-- Contenido de las tabs -->
+                    <div class="tab-content" id="authTabsContent">
+                        <!-- Tab de Inicio de Sesión -->
+                        <div class="tab-pane fade show active" id="login" role="tabpanel">
+                            <form action="index.html" method="GET">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Número de Documento</label>
+                                    <input type="text" class="form-control" id="username" placeholder="Ingrese su número de documento">
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="password" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="password" placeholder="Ingrese su contraseña">
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-login btn-success">Iniciar Sesión</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Tab de Registro -->
+                        <div class="tab-pane fade" id="register" role="tabpanel">
+                            <form action="programas_visitante.html" method="GET">
+                                <div class="alert alert-info mb-3">
+                                    <small>El número de documento será su nombre de usuario. Una contraseña será generada y enviada al correo electrónico proporcionado.</small>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="primer_nombre" class="form-label">Primer Nombre *</label>
+                                        <input type="text" class="form-control" id="primer_nombre" placeholder="Primer nombre" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="segundo_nombre" class="form-label">Segundo Nombre</label>
+                                        <input type="text" class="form-control" id="segundo_nombre" placeholder="Segundo nombre">
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="primer_apellido" class="form-label">Primer Apellido *</label>
+                                        <input type="text" class="form-control" id="primer_apellido" placeholder="Primer apellido" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="segundo_apellido" class="form-label">Segundo Apellido</label>
+                                        <input type="text" class="form-control" id="segundo_apellido" placeholder="Segundo apellido">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="numero_documento" class="form-label">Número de Documento *</label>
+                                    <input type="text" class="form-control" id="numero_documento" placeholder="Ingrese su número de documento" required>
+                                    <small class="text-muted">Este será su nombre de usuario para iniciar sesión</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="correo" class="form-label">Correo Electrónico *</label>
+                                    <input type="email" class="form-control" id="correo" placeholder="nombre@ejemplo.com" required>
+                                    <small class="text-muted">Se enviará su contraseña a este correo</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="telefono" placeholder="Número de teléfono">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="direccion" class="form-label">Dirección</label>
+                                    <input type="text" class="form-control" id="direccion" placeholder="Dirección de residencia">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento *</label>
+                                    <input type="date" class="form-control" id="fecha_nacimiento" required>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="grupo_sanguineo" class="form-label">Grupo Sanguíneo</label>
+                                    <select class="form-select" id="grupo_sanguineo">
+                                        <option value="" selected>Seleccione</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button type="button" class="btn btn-login btn-success" onclick="location.href='programas_visitante.html'">Registrarse</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Este es un mockup para fines de demostración</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

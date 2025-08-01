@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas - SENA OCR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar {
+            background-color: #094577;
+            color: white;
+            height: 100vh;
+            padding: 0;
+            position: fixed;
+            width: 20%;
+        }
+        .sidebar-header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e7e7eb;
+        }
+        .sidebar-header img {
+            max-width: 150px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+        .sidebar-menu {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-menu li {
+            border-bottom: 2px solid #e7e7eb;
+        }
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+            background-color: #2f2f30;
+            transition: background-color 0.3s;
+        }
+        .sidebar-menu a:hover {
+            background-color: #404042;
+        }
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            margin-left: 20%;
+            width: 80%;
+            background-color: #e7e7eb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .content-header {
+            margin-bottom: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background-color: #094577;
+            border-color: #094577;
+        }
+        .btn-primary:hover {
+            background-color: #073a62;
+            border-color: #073a62;
+        }
+        .stat-card {
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            background-color: white;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #094577;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #094577;
+        }
+        .stat-title {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        .filter-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html">
+                <img src="img/logo_2.png" alt="Logo">
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="aspirantes.html"><i class="fas fa-users"></i> Aspirantes</a></li>
+            <li><a href="programas.html"><i class="fas fa-graduation-cap"></i> Programas de Formación</a></li>
+            <li><a href="validacion.html"><i class="fas fa-id-card"></i> Validación OCR</a></li>
+            <li><a href="estadisticas.html"><i class="fas fa-chart-bar"></i> Estadísticas</a></li>
+            <li><a href="usuarios.html"><i class="fas fa-user-cog"></i> Usuarios</a></li>
+            <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-header">
+            <h2><i class="fas fa-chart-bar me-2"></i> Estadísticas</h2>
+            <p>Panel de visualización de estadísticas del sistema</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <label class="form-label">Fecha Inicio:</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Fecha Fin:</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Programa:</label>
+                    <select class="form-select">
+                        <option value="">Todos los programas</option>
+                        <option value="1">Desarrollo de Software</option>
+                        <option value="2">Análisis de Datos</option>
+                        <option value="3">Diseño Gráfico</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button class="btn btn-primary w-100 mt-3">
+                        <i class="fas fa-filter me-2"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">1,245</div>
+                    <div class="stat-title">Total Aspirantes</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-number">875</div>
+                    <div class="stat-title">Aspirantes Aceptados</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-number">370</div>
+                    <div class="stat-title">Aspirantes Pendientes</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-title">Programas Activos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Tendencia de Inscripciones</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <img src="https://quickchart.io/chart?c={type:'line',data:{labels:['Ene','Feb','Mar','Abr','May','Jun'],datasets:[{label:'Inscripciones',data:[120,190,300,250,310,400],fill:false,borderColor:'rgb(75, 192, 192)',tension:0.1}]}}" alt="Gráfico de tendencia de inscripciones" class="img-fluid w-100 h-100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Distribución por Programas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <img src="https://quickchart.io/chart?c=%7B%22type%22%3A%22pie%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22ADSO%22%2C%22Contabilidad%22%2C%22Salud%20Ocupacional%22%2C%22Dise%C3%B1o%20Gr%C3%A1fico%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B35%2C25%2C20%2C20%5D%2C%22backgroundColor%22%3A%5B%22%2336A2EB%22%2C%22%23FF6384%22%2C%22%23FFCE56%22%2C%22%234BC0C0%22%5D%7D%5D%7D%7D" alt="Gráfico de distribución por programas" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Programs Table -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Programas con Mayor Demanda</h5>
+                        <button class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-download me-1"></i> Exportar
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre del Programa</th>
+                                        <th>Total Aspirantes</th>
+                                        <th>Aceptados</th>
+                                        <th>Pendientes</th>
+                                        <th>Tasa de Aceptación</th>
+                                        <th>Tendencia</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Desarrollo de Software</td>
+                                        <td>320</td>
+                                        <td>240</td>
+                                        <td>80</td>
+                                        <td>75%</td>
+                                        <td><span class="text-success"><i class="fas fa-arrow-up"></i> 12%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Análisis de Datos</td>
+                                        <td>285</td>
+                                        <td>205</td>
+                                        <td>80</td>
+                                        <td>72%</td>
+                                        <td><span class="text-success"><i class="fas fa-arrow-up"></i> 8%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Diseño Gráfico</td>
+                                        <td>210</td>
+                                        <td>175</td>
+                                        <td>35</td>
+                                        <td>83%</td>
+                                        <td><span class="text-danger"><i class="fas fa-arrow-down"></i> 3%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Redes y Telecomunicaciones</td>
+                                        <td>185</td>
+                                        <td>120</td>
+                                        <td>65</td>
+                                        <td>65%</td>
+                                        <td><span class="text-success"><i class="fas fa-arrow-up"></i> 5%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Marketing Digital</td>
+                                        <td>170</td>
+                                        <td>105</td>
+                                        <td>65</td>
+                                        <td>62%</td>
+                                        <td><span class="text-success"><i class="fas fa-arrow-up"></i> 15%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

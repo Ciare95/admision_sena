@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - SENA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #094577;
+        }
+        .navbar-brand img {
+            height: 100px;
+        }
+        .profile-header {
+            background-color: #094577;
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .profile-image i {
+            font-size: 4rem;
+            color: #094577;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="programas_visitante.html">
+                <img src="img/logo_2.png" alt="SENA Logo">
+            </a>
+            <div>
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle"></i> Juan Pérez
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item active" href="perfil.html"><i class="fas fa-user me-2"></i>Mi Perfil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="inicio_sesion.html"><i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="container text-center">
+            <div class="profile-image">
+                <i class="fas fa-user"></i>
+            </div>
+            <h3>Juan Pérez González</h3>
+            <p class="mb-0">CC: 1234567890</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <!-- Personal Information -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Información Personal</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Nombres</label>
+                                <p class="mb-3">Juan Antonio</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Apellidos</label>
+                                <p class="mb-3">Pérez González</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Correo Electrónico</label>
+                                <p class="mb-3">juan.perez@ejemplo.com</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Teléfono</label>
+                                <p class="mb-3">3001234567</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Fecha de Nacimiento</label>
+                                <p class="mb-3">15/03/1995</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Grupo Sanguíneo</label>
+                                <p class="mb-3">O+</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Applications -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Mis Inscripciones</h5>
+                        <div class="list-group mt-3">
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Desarrollo de Software</h6>
+                                        <small class="text-muted">Inscrito el 25/04/2025</small>
+                                    </div>
+                                    <span class="badge bg-warning">Pendiente de Validación</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

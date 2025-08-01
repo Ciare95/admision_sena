@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preinscripción - SENA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #094577;
+        }
+        .navbar-brand img {
+            height: 100px;
+        }
+        .btn-primary {
+            background-color: #094577;
+            border-color: #094577;
+        }
+        .btn-primary:hover {
+            background-color: #073a62;
+            border-color: #073a62;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .progress {
+            height: 8px;
+        }
+        .upload-area {
+            border: 2px dashed #094577;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            background-color: #e9ecef;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #094577;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="programas_visitante.html">
+                <img src="img/logo_2.png" alt="SENA Logo">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title text-center mb-4">Preinscripción: Desarrollo de Software</h4>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress mb-4">
+                            <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+
+                        <!-- Navigation Pills -->
+                        <ul class="nav nav-pills mb-4" id="formSteps" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#step1">
+                                    1. Documento
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#step2">
+                                    2. Caracterización
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#step3">
+                                    3. Resumen
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Form Steps -->
+                        <div class="tab-content">
+                            <!-- Step 1: Document Upload -->
+                            <div class="tab-pane fade show active" id="step1">
+                                <h5 class="mb-3">Documento de Identidad</h5>
+                                <div class="upload-area mb-3" onclick="document.getElementById('docFile').click()">
+                                    <i class="fas fa-upload fa-2x mb-2 text-primary"></i>
+                                    <h6>Sube tu documento de identidad</h6>
+                                    <p class="text-muted small">Formatos permitidos: PDF, JPEG, PNG, TIFF</p>
+                                    <input type="file" id="docFile" hidden accept=".pdf,.jpeg,.jpg,.png,.tiff">
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-primary" onclick="nextStep(2)">Siguiente</button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Characterization (previously step 3) -->
+                            <div class="tab-pane fade" id="step2">
+                                <h5 class="mb-3">Caracterización</h5>
+                                <div class="mb-3">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="cabezaFamilia">
+                                        <label class="form-check-label" for="cabezaFamilia">
+                                            Soy cabeza de familia
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="desplazado">
+                                        <label class="form-check-label" for="desplazado">
+                                            Soy víctima del conflicto armado
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">¿Pertenece a alguna etnia?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Ninguna</option>
+                                        <option>Afrodescendiente</option>
+                                        <option>Indígena</option>
+                                        <option>ROM</option>
+                                        <option>Raizal</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Estrato socioeconómico</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                        <option>4</option>
+                                        <option>5</option>
+                                        <option>6</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Nivel educativo más alto alcanzado</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Primaria incompleta</option>
+                                        <option>Primaria completa</option>
+                                        <option>Bachillerato incompleto</option>
+                                        <option>Bachillerato completo</option>
+                                        <option>Técnico</option>
+                                        <option>Tecnólogo</option>
+                                        <option>Universitario</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">¿Tiene alguna discapacidad?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Ninguna</option>
+                                        <option>Física</option>
+                                        <option>Visual</option>
+                                        <option>Auditiva</option>
+                                        <option>Cognitiva</option>
+                                        <option>Otra</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">¿Actualmente trabaja?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Sí, tiempo completo</option>
+                                        <option>Sí, tiempo parcial</option>
+                                        <option>No, pero he trabajado antes</option>
+                                        <option>No, nunca he trabajado</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Ingresos mensuales aproximados</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Menos de 1 SMLV</option>
+                                        <option>1 SMLV</option>
+                                        <option>1-2 SMLV</option>
+                                        <option>2-3 SMLV</option>
+                                        <option>Más de 3 SMLV</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">¿Tiene hijos a cargo?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>No</option>
+                                        <option>Sí, 1</option>
+                                        <option>Sí, 2</option>
+                                        <option>Sí, 3 o más</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="madreSoltera">
+                                        <label class="form-check-label" for="madreSoltera">
+                                            Soy madre soltera
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="poblacionCarcelaria">
+                                        <label class="form-check-label" for="poblacionCarcelaria">
+                                            Pertenezco a población carcelaria
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">¿Ha estudiado antes en el SENA?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>No</option>
+                                        <option>Sí, un curso corto</option>
+                                        <option>Sí, un técnico</option>
+                                        <option>Sí, un tecnólogo</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">¿Cómo se enteró del programa?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Redes sociales</option>
+                                        <option>Página web del SENA</option>
+                                        <option>Recomendación de un amigo/familiar</option>
+                                        <option>Medios de comunicación</option>
+                                        <option>Oficina del SENA</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">¿Qué dispositivo usa principalmente para estudiar?</label>
+                                    <select class="form-select">
+                                        <option value="">Seleccione...</option>
+                                        <option>Computador de escritorio</option>
+                                        <option>Portátil</option>
+                                        <option>Tablet</option>
+                                        <option>Teléfono móvil</option>
+                                        <option>No tengo dispositivo</option>
+                                    </select>
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-outline-primary me-2" onclick="prevStep(1)">Anterior</button>
+                                    <button class="btn btn-primary" onclick="nextStep(3)">Siguiente</button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Summary (previously step 4) -->
+                            <div class="tab-pane fade" id="step3">
+                                <h5 class="mb-4">Resumen de la Inscripción</h5>
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Programa seleccionado</h6>
+                                        <p class="mb-4">Desarrollo de Software - DS-2025-01</p>
+                                        
+                                        <h6>Caracterización</h6>
+                                        <p class="mb-1">Cabeza de familia: Sí</p>
+                                        <p class="mb-1">Víctima conflicto armado: No</p>
+                                        <p class="mb-1">Etnia: Ninguna</p>
+                                        <p class="mb-1">Estrato: 3</p>
+                                        <p class="mb-1">Nivel educativo: Bachillerato completo</p>
+                                        <p class="mb-1">Discapacidad: Ninguna</p>
+                                        <p class="mb-1">Situación laboral: Sí, tiempo parcial</p>
+                                        <p class="mb-1">Ingresos: 1-2 SMLV</p>
+                                        <p class="mb-1">Hijos a cargo: Sí, 1</p>
+                                        <p class="mb-1">Madre soltera: No</p>
+                                        <p class="mb-1">Población carcelaria: No</p>
+                                        <p class="mb-1">Estudios previos SENA: No</p>
+                                        <p class="mb-1">Se enteró por: Redes sociales</p>
+                                        <p>Dispositivo para estudiar: Portátil</p>
+                                    </div>
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-outline-primary me-2" onclick="prevStep(2)">Anterior</button>
+                                    <button class="btn btn-success" onclick="submitForm()">Confirmar Inscripción</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function nextStep(step) {
+            document.querySelector(`.nav-link[data-bs-target="#step${step}"]`).click();
+            updateProgress(step);
+        }
+
+        function prevStep(step) {
+            document.querySelector(`.nav-link[data-bs-target="#step${step}"]`).click();
+            updateProgress(step);
+        }
+
+        function updateProgress(step) {
+            const progress = ((step - 1) / 2) * 100;
+            document.querySelector('.progress-bar').style.width = `${progress}%`;
+        }
+
+        function submitForm() {
+            alert('¡Inscripción realizada con éxito! Te contactaremos pronto.');
+            window.location.href = 'programas_visitante.html';
+        }
+    </script>
+</body>
+</html>

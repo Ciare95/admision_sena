@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programas de Formación - SENA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #094577;
+        }
+        .navbar-brand img {
+            height: 100px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .program-icon {
+            font-size: 2rem;
+            color: #094577;
+            margin-bottom: 1rem;
+        }
+        .btn-primary {
+            background-color: #094577;
+            border-color: #094577;
+        }
+        .btn-primary:hover {
+            background-color: #073a62;
+            border-color: #073a62;
+        }
+        .program-details {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="programas_visitante.html">
+                <img src="img/logo_2.png" alt="SENA Logo">
+            </a>
+            <div>
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle"></i> Juan Pérez
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="perfil.html"><i class="fas fa-user me-2"></i>Mi Perfil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="inicio_sesion.html"><i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Programas de Formación Disponibles</h2>
+                <p class="text-center text-muted">Seleccione un programa para realizar su preinscripción</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Programa 1 -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h5 class="card-title">Auxiliar de Cocina</h5>
+                        <div class="program-details mb-3">
+                            <p class="mb-1"><i class="fas fa-clock me-2"></i>Duración: 40 horas</p>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-outline-primary" onclick="location.href='programa_detalle.html'">
+                                Ver
+                            </button>
+                            <button class="btn btn-primary" onclick="location.href='preinscripcion.html'">
+                                Inscripción Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programa 2 -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <h5 class="card-title">Acabados en Madera</h5>
+                        <div class="program-details mb-3">
+                            <p class="mb-1"><i class="fas fa-clock me-2"></i>Duración: 60 horas</p>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-outline-primary" onclick="location.href='programa_detalle.html'">
+                                Ver
+                            </button>
+                            <button class="btn btn-primary" onclick="location.href='preinscripcion.html'">
+                                Inscripción Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programa 3 -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h5 class="card-title">Confección de Prendas</h5>
+                        <div class="program-details mb-3">
+                            <p class="mb-1"><i class="fas fa-clock me-2"></i>Duración: 50 horas</p>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-outline-primary" onclick="location.href='programa_detalle.html'">
+                                Ver
+                            </button>
+                            <button class="btn btn-primary" onclick="location.href='preinscripcion.html'">
+                                Inscripción Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programa 4 -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h5 class="card-title">Mecánica Básica Automotriz</h5>
+                        <div class="program-details mb-3">
+                            <p class="mb-1"><i class="fas fa-clock me-2"></i>Duración: 45 horas</p>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-outline-primary" onclick="location.href='programa_detalle.html'">
+                                Ver
+                            </button>
+                            <button class="btn btn-primary" onclick="location.href='preinscripcion.html'">
+                                Inscripción Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Aspirantes - SENA OCR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar {
+            background-color: #094577;
+            color: white;
+            height: 100vh;
+            padding: 0;
+            position: fixed;
+            width: 20%;
+        }
+        .sidebar-header {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 2px solid #e7e7eb;
+        }
+        .sidebar-header img {
+            max-width: 150px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+        .sidebar-menu {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-menu li {
+            border-bottom: 2px solid #e7e7eb;
+        }
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+            background-color: #2f2f30;
+            transition: background-color 0.3s;
+        }
+        .sidebar-menu a:hover {
+            background-color: #404042;
+        }
+        .sidebar-menu a.active {
+            background-color: #1a1a1b;
+            border-left: 4px solid #e7e7eb;
+        }
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        .main-content {
+            margin-left: 20%;
+            width: 75%;
+            background-color: #e7e7eb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .content-header {
+            margin-bottom: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background-color: #094577;
+            border-color: #094577;
+        }
+        .btn-primary:hover {
+            background-color: #073a62;
+            border-color: #073a62;
+        }
+        .search-filters {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-proceso {
+            background-color: #FFC107;
+            color: #000;
+        }
+        .status-aceptado {
+            background-color: #28A745;
+            color: #fff;
+        }
+        .status-rechazado {
+            background-color: #DC3545;
+            color: #fff;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+        }
+        th {
+            background-color: #094577;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html">
+                <img src="img/logo_2.png" alt="Logo">
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="aspirantes.html"><i class="fas fa-users"></i> Aspirantes</a></li>
+            <li><a href="programas.html"><i class="fas fa-graduation-cap"></i> Programas de Formación</a></li>
+            <li><a href="validacion.html"><i class="fas fa-id-card"></i> Validación OCR</a></li>
+            <li><a href="estadisticas.html"><i class="fas fa-chart-bar"></i> Estadísticas</a></li>
+            <li><a href="usuarios.html"><i class="fas fa-user-cog"></i> Usuarios</a></li>
+            <li><a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-header d-flex justify-content-between align-items-center">
+            <div>
+                <h2><i class="fas fa-users me-3"></i>Gestión de Aspirantes</h2>
+                <p>Administre los aspirantes a programas de formación complementaria</p>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAspirantModal">
+                <i class="fas fa-plus-circle"></i> Nuevo Aspirante
+            </button>
+        </div>
+        
+        <!-- Programs View -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 mb-4" id="programsView">
+            <!-- Program 1 -->
+            <div class="col">
+                <div class="card program-card">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h5 class="card-title">Auxiliar de Cocina</h5>
+                        <span class="badge bg-success mb-2">Activo</span>
+                        <p class="card-text">Fundamentos de cocina, manipulación de alimentos y técnicas básicas de preparación.</p>
+                        <div class="program-stats">
+                            <div>
+                                <small class="text-muted">Aspirantes</small>
+                                <p class="mb-0"><strong>15</strong></p>
+                            </div>                                
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-primary view-aspirants" data-program="Auxiliar de Cocina">
+                                <i class="fas fa-users"></i> Ver Aspirantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Program 2 -->
+            <div class="col">
+                <div class="card program-card">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <h5 class="card-title">Acabados en Madera</h5>
+                        <span class="badge bg-success mb-2">Activo</span>
+                        <p class="card-text">Técnicas de acabado, barnizado y restauración de muebles de madera.</p>
+                        <div class="program-stats">
+                            <div>
+                                <small class="text-muted">Aspirantes</small>
+                                <p class="mb-0"><strong>8</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-primary view-aspirants" data-program="Acabados en Madera">
+                                <i class="fas fa-users"></i> Ver Aspirantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Program 3 -->
+            <div class="col">
+                <div class="card program-card">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h5 class="card-title">Confección de Prendas</h5>
+                        <span class="badge bg-success mb-2">Activo</span>
+                        <p class="card-text">Técnicas básicas de corte, confección y terminado de prendas de vestir.</p>
+                        <div class="program-stats">
+                            <div>
+                                <small class="text-muted">Aspirantes</small>
+                                <p class="mb-0"><strong>12</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-primary view-aspirants" data-program="Confección de Prendas">
+                                <i class="fas fa-users"></i> Ver Aspirantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Program 4 -->
+            <div class="col">
+                <div class="card program-card">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h5 class="card-title">Mecánica Básica Automotriz</h5>
+                        <span class="badge bg-success mb-2">Activo</span>
+                        <p class="card-text">Mantenimiento preventivo y diagnóstico básico de vehículos.</p>
+                        <div class="program-stats">
+                            <div>
+                                <small class="text-muted">Aspirantes</small>
+                                <p class="mb-0"><strong>20</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-primary view-aspirants" data-program="Mecánica Básica Automotriz">
+                                <i class="fas fa-users"></i> Ver Aspirantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Program 5 -->
+            <div class="col">
+                <div class="card program-card">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h5 class="card-title">Cultivo de Huertas Urbanas</h5>
+                        <span class="badge bg-success mb-2">Activo</span>
+                        <p class="card-text">Técnicas de cultivo y mantenimiento de huertas en espacios urbanos.</p>
+                        <div class="program-stats">
+                            <div>
+                                <small class="text-muted">Aspirantes</small>
+                                <p class="mb-0"><strong>10</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-primary view-aspirants" data-program="Cultivo de Huertas Urbanas">
+                                <i class="fas fa-users"></i> Ver Aspirantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Program 6 -->
+            <div class="col">
+                <div class="card program-card">
+                    <div class="card-body text-center">
+                        <div class="program-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h5 class="card-title">Normatividad Laboral</h5>
+                        <span class="badge bg-success mb-2">Activo</span>
+                        <p class="card-text">Actualización en normatividad laboral y seguridad social.</p>
+                        <div class="program-stats">
+                            <div>
+                                <small class="text-muted">Aspirantes</small>
+                                <p class="mb-0"><strong>5</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-sm btn-primary view-aspirants" data-program="Normatividad Laboral">
+                                <i class="fas fa-users"></i> Ver Aspirantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aspirants View (hidden by default) -->
+        <div id="aspirantsView" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 id="currentProgramTitle"></h4>
+                <button class="btn btn-outline-secondary back-to-programs">
+                    <i class="fas fa-arrow-left"></i> Volver a Programas
+                </button>
+            </div>
+            
+            <!-- Search and Filters -->
+            <div class="card">
+                <div class="card-body search-filters">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" placeholder="Buscar por nombre o número de identidad" aria-label="Search">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select mb-3" aria-label="Estado">
+                                <option selected value="">Todos los estados</option>
+                                <option value="proceso">En Proceso</option>
+                                <option value="aceptado">Aceptado</option>
+                                <option value="rechazado">Rechazado</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aspirants Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre Completo</th>
+                                    <th>Número de Identidad</th>
+                                    <th>Fecha Solicitud</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="aspirantsTableBody">
+                                <!-- Filled dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Siguiente</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Aspirant Modal -->
+    <div class="modal fade" id="viewAspirantModal" tabindex="-1" aria-labelledby="viewAspirantModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewAspirantModalLabel">Información del Aspirante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            <img src="/api/placeholder/200/250" alt="Documento de Identidad" class="img-fluid border">
+                            <p class="mt-2"><small>Documento de identidad escaneado</small></p>
+                        </div>
+                        <div class="col-md-8">
+                            <h6>Datos Personales</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Nombre completo:</strong> Carlos Andrés Martínez</p>
+                                    <p><strong>Tipo de documento:</strong> Cédula de Ciudadanía</p>
+                                    <p><strong>Número de identidad:</strong> 1098765432</p>
+                                    <p><strong>Fecha de nacimiento:</strong> 15/05/1998</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Correo electrónico:</strong> carlos.martinez@gmail.com</p>
+                                    <p><strong>Teléfono:</strong> 3154567890</p>
+                                    <p><strong>Dirección:</strong> Carrera 45 #23-67, Bogotá</p>
+                                    <p><strong>Género:</strong> Masculino</p>
+                                </div>
+                            </div>
+                            
+                            <h6>Información de Solicitud</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Programa solicitado:</strong> Desarrollo de Software</p>
+                                    <p><strong>Fecha de solicitud:</strong> 15/03/2025</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Estado actual:</strong> <span class="status-badge status-proceso">En Proceso</span></p>
+                                    <p><strong>Última actualización:</strong> 18/03/2025</p>
+                                </div>
+                            </div>
+                            
+                            <h6>Historial de Cambios</h6>
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Documento escaneado</h6>
+                                        <small>15/03/2025</small>
+                                    </div>
+                                    <p class="mb-1">Se ha escaneado y procesado el documento de identidad correctamente.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Validación de datos</h6>
+                                        <small>16/03/2025</small>
+                                    </div>
+                                    <p class="mb-1">Datos validados por el sistema OCR. Pendiente verificación manual.</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Asignación a programa</h6>
+                                        <small>18/03/2025</small>
+                                    </div>
+                                    <p class="mb-1">Aspirante asignado a programa de Desarrollo de Software. Pendiente aprobación final.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success">Aprobar</button>
+                    <button type="button" class="btn btn-danger">Rechazar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Aspirant Modal -->
+    <div class="modal fade" id="addAspirantModal" tabindex="-1" aria-labelledby="addAspirantModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addAspirantModalLabel">Registrar Nuevo Aspirante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">Los aspirantes normalmente se crean mediante el escaneo y validación de documentos. Use este formulario sólo si necesita ingresar datos manualmente.</p>
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="documentType" class="form-label">Tipo de Documento</label>
+                                    <select class="form-select" id="documentType" required>
+                                        <option selected disabled value="">Seleccione...</option>
+                                        <option>Cédula de Ciudadanía</option>
+                                        <option>Tarjeta de Identidad</option>
+                                        <option>Pasaporte</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="documentNumber" class="form-label">Número de Documento</label>
+                                    <input type="text" class="form-control" id="documentNumber" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="firstName" class="form-label">Nombres</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lastName" class="form-label">Apellidos</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="birthDate" class="form-label">Fecha de Nacimiento</label>
+                                    <input type="date" class="form-control" id="birthDate" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="gender" class="form-label">Género</label>
+                                    <select class="form-select" id="gender" required>
+                                        <option selected disabled value="">Seleccione...</option>
+                                        <option>Masculino</option>
+                                        <option>Femenino</option>
+                                        <option>No especificado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Dirección</label>
+                            <input type="text" class="form-control" id="address" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="program" class="form-label">Programa de Formación</label>
+                            <select class="form-select" id="program" required>
+                                <option selected disabled value="">Seleccione...</option>
+                                <option>Auxiliar de Cocina</option>
+                                <option>Acabados en Madera</option>
+                                <option>Confección de Prendas</option>
+                                <option>Mecánica Básica Automotriz</option>
+                                <option>Cultivo de Huertas Urbanas</option>
+                                <option>Normatividad Laboral</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="documentUpload" class="form-label">Cargar Documento (Opcional)</label>
+                            <input class="form-control" type="file" id="documentUpload">
+                            <div class="form-text">Si tiene el documento escaneado, puede cargarlo aquí.</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary">Guardar Aspirante</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample data for aspirants by program
+            const aspirantsData = {
+                'Auxiliar de Cocina': [
+                    {id: 1, name: 'Carlos Andrés Martínez', doc: '1098765432', date: '15/03/2025', status: 'proceso'},
+                    {id: 2, name: 'María Fernanda López', doc: '1076543289', date: '10/02/2025', status: 'aceptado'},
+                    {id: 3, name: 'José Luis García', doc: '1087654321', date: '05/04/2025', status: 'proceso'}
+                ],
+                'Acabados en Madera': [
+                    {id: 4, name: 'Ana María Pérez', doc: '1065432109', date: '20/01/2025', status: 'aceptado'},
+                    {id: 5, name: 'Juan Diego Ramírez', doc: '1056789012', date: '12/03/2025', status: 'rechazado'}
+                ],
+                'Confección de Prendas': [
+                    {id: 6, name: 'Luisa Fernanda Gómez', doc: '1045678901', date: '18/02/2025', status: 'proceso'},
+                    {id: 7, name: 'Pedro José Rodríguez', doc: '1034567890', date: '22/03/2025', status: 'aceptado'}
+                ],
+                'Mecánica Básica Automotriz': [
+                    {id: 8, name: 'Andrés Felipe Martínez', doc: '1023456789', date: '05/01/2025', status: 'aceptado'},
+                    {id: 9, name: 'Sofía Alejandra López', doc: '1012345678', date: '15/02/2025', status: 'proceso'}
+                ],
+                'Cultivo de Huertas Urbanas': [
+                    {id: 10, name: 'Jorge Enrique Ramírez', doc: '1001234567', date: '08/03/2025', status: 'aceptado'}
+                ],
+                'Normatividad Laboral': [
+                    {id: 11, name: 'Diana Carolina García', doc: '9912345678', date: '25/02/2025', status: 'proceso'},
+                    {id: 12, name: 'Luis Alberto Pérez', doc: '9812345678', date: '14/03/2025', status: 'rechazado'}
+                ]
+            };
+
+            // Handle view aspirants button click
+            document.querySelectorAll('.view-aspirants').forEach(button => {
+                button.addEventListener('click', function() {
+                    const program = this.getAttribute('data-program');
+                    showAspirants(program);
+                });
+            });
+
+            // Handle back to programs button
+            document.querySelector('.back-to-programs').addEventListener('click', function() {
+                document.getElementById('programsView').style.display = 'flex';
+                document.getElementById('aspirantsView').style.display = 'none';
+            });
+
+            // Function to show aspirants for a program
+            function showAspirants(program) {
+                document.getElementById('programsView').style.display = 'none';
+                document.getElementById('aspirantsView').style.display = 'block';
+                document.getElementById('currentProgramTitle').textContent = `Aspirantes - ${program}`;
+
+                // Populate aspirants table
+                const tbody = document.getElementById('aspirantsTableBody');
+                tbody.innerHTML = '';
+                
+                aspirantsData[program].forEach(aspirant => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${aspirant.id}</td>
+                        <td>${aspirant.name}</td>
+                        <td>${aspirant.doc}</td>
+                        <td>${aspirant.date}</td>
+                        <td><span class="status-badge status-${aspirant.status}">${
+                            aspirant.status === 'proceso' ? 'En Proceso' : 
+                            aspirant.status === 'aceptado' ? 'Aceptado' : 'Rechazado'
+                        }</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#viewAspirantModal">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
